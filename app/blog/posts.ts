@@ -52,6 +52,7 @@ const DIR_REGULAR = "/blog-images/regular-couple-wedding";
 const DIR_RESEARCH = "/blog-images/interviewer-researcher";
 const DIR_ATTRACTIONS = "/blog-images/wedding-attractions";
 const DIR_BIRTHDAY = "/blog-images/birthday-attraction";
+const DIR_SAVE = "/blog-images/what-not-to-save-on-wedding";
 
 export const POSTS: BlogPost[] = [
   {
@@ -1081,8 +1082,8 @@ export const POSTS: BlogPost[] = [
     ],
     date: "2026-11-11",
     readingMinutes: 4,
-    coverImage: FALLBACK_COVER,
-    coverAlt: "עמדת ראיונות של PartyTalk בחתונה - מזכרת שנשארת אחרי האירוע",
+    coverImage: `${DIR_SAVE}/cover-card.webp`,
+    coverAlt: "שלט ניאון של PartyTalk ומיקרופון על שולחן באולם אירועים - מזכרת שנשארת אחרי החתונה",
     excerpt:
       'האולם נסגר, השמלה חוזרת לארון והפרחים נאספים. אז מה זה בעצם "יקר" בחתונה, ועל מה באמת לא כדאי לחסוך?',
     blocks: [
