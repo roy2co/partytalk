@@ -869,7 +869,7 @@ function Events() {
                 whileInView={{ y: 0, opacity: 1 }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ delay: i * 0.15, duration: 0.6 }}
-                className="group bg-white/[0.04] backdrop-blur-sm border border-white/10 rounded-3xl p-8 hover:border-brand-gold/50 hover:bg-white/[0.07] hover:-translate-y-2 hover:shadow-[0_24px_60px_rgba(0,0,0,0.5)] transition-all duration-300 text-center"
+                className="group bg-white/[0.04] backdrop-blur-sm border border-white/10 rounded-3xl p-8 hover:border-brand-gold/50 hover:bg-white/[0.07] hover:-translate-y-2 hover:shadow-[0_24px_60px_rgba(0,0,0,0.5)] transition-all duration-300 text-center flex flex-col"
               >
                 <div
                   className={`w-16 h-16 bg-gradient-to-br ${ev.grad} rounded-2xl flex items-center justify-center text-white mb-6 shadow-lg mx-auto group-hover:scale-110 transition-transform duration-300`}
@@ -887,12 +887,14 @@ function Events() {
                   ))}
                 </ul>
                 {ev.href && (
-                  <a
-                    href={ev.href}
-                    className="mt-6 inline-flex items-center gap-1.5 text-brand-gold font-bold text-sm hover:text-brand-gold-light transition-colors"
-                  >
-                    {ev.cta} ←
-                  </a>
+                  <div className="mt-auto pt-8">
+                    <a
+                      href={ev.href}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-brand-gold/50 px-5 py-2.5 text-brand-gold font-bold text-sm hover:bg-brand-gold hover:text-brand-ink transition-all"
+                    >
+                      {ev.cta} ←
+                    </a>
+                  </div>
                 )}
               </motion.div>
             ))}
