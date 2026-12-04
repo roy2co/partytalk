@@ -44,6 +44,7 @@ export function GET() {
 
 ## עמודים מרכזיים
 - דף הבית: ${SITE_URL}/
+- אטרקציה לחתונה (עמדת ראיונות לחתונה): ${SITE_URL}/wedding/
 - בלוג (טיפים ותכנים על אירועים): ${SITE_URL}/blog/
 - מדיניות פרטיות: ${SITE_URL}/privacy/
 - תנאי שימוש: ${SITE_URL}/terms/

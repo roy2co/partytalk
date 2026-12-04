@@ -808,6 +808,8 @@ const EVENTS = [
       "מזכרת בוידאו לכל החיים",
     ],
     grad: "from-rose-500 to-red-600",
+    href: "/wedding/" as string | undefined,
+    cta: "לפרטים על אטרקציה לחתונה",
   },
   {
     icon: <Calendar className="w-10 h-10" />,
@@ -819,6 +821,8 @@ const EVENTS = [
       "רגעים מצחיקים ובלתי נשכחים",
     ],
     grad: "from-amber-500 to-orange-500",
+    href: undefined,
+    cta: "",
   },
   {
     icon: <Building2 className="w-10 h-10" />,
@@ -830,6 +834,8 @@ const EVENTS = [
       "תיעוד מקצועי וחוויתי לחברה",
     ],
     grad: "from-blue-500 to-indigo-600",
+    href: undefined,
+    cta: "",
   },
 ];
 
@@ -880,6 +886,14 @@ function Events() {
                     </li>
                   ))}
                 </ul>
+                {ev.href && (
+                  <a
+                    href={ev.href}
+                    className="mt-6 inline-flex items-center gap-1.5 text-brand-gold font-bold text-sm hover:text-brand-gold-light transition-colors"
+                  >
+                    {ev.cta} ←
+                  </a>
+                )}
               </motion.div>
             ))}
           </div>
@@ -1419,8 +1433,14 @@ function Footer() {
 
           </div>
 
-          {/* עמודה 3 - מידע משפטי */}
+          {/* עמודה 3 - שירותים + מידע משפטי */}
           <div>
+            <h4 className="font-bold text-brand-gold mb-4">שירותים</h4>
+            <ul className="space-y-2 text-sm mb-6">
+              <li>
+                <a href="/wedding/" className="text-gray-400 hover:text-white transition-colors">אטרקציה לחתונה</a>
+              </li>
+            </ul>
             <h4 className="font-bold text-brand-gold mb-4">מידע משפטי</h4>
             <ul className="space-y-2 text-sm">
               {[
