@@ -25,7 +25,7 @@ export function serviceMetadata(s: Service): Metadata {
   };
 }
 
-function videoSrc(v: Service["video"]) {
+function videoSrc(v: NonNullable<Service["video"]>) {
   if (v.vimeo) return `https://player.vimeo.com/video/${v.vimeo.id}?h=${v.vimeo.hash}`;
   return `https://www.youtube-nocookie.com/embed/${v.youtube}`;
 }
@@ -140,7 +140,8 @@ export default function ServicePage({ service: s }: { service: Service }) {
             </div>
           </div>
 
-          {/* Vertical video */}
+          {/* Vertical video, or photo when there is no video */}
+          {s.video ? (
           <figure className="mx-auto w-[260px] md:w-[300px]">
             <div className="rounded-3xl p-[1.5px] bg-gradient-to-br from-brand-gold/80 via-white/10 to-brand-gold/40 shadow-[0_20px_60px_rgba(0,0,0,0.5)]">
               <div className="rounded-3xl overflow-hidden bg-black" style={{ aspectRatio: "9/16" }}>
@@ -157,6 +158,14 @@ export default function ServicePage({ service: s }: { service: Service }) {
             </div>
             <figcaption className="text-center text-sm text-gray-400 mt-3">{s.video.title}</figcaption>
           </figure>
+          ) : s.heroImage ? (
+          <figure className="mx-auto w-[260px] md:w-[300px]">
+            <div className="rounded-3xl p-[1.5px] bg-gradient-to-br from-brand-gold/80 via-white/10 to-brand-gold/40 shadow-[0_20px_60px_rgba(0,0,0,0.5)]">
+              <img src={s.heroImage.src} alt={s.heroImage.alt} className="w-full rounded-3xl block" />
+            </div>
+            <figcaption className="text-center text-sm text-gray-400 mt-3">{s.heroImage.caption}</figcaption>
+          </figure>
+          ) : null}
         </div>
       </section>
 
@@ -201,16 +210,17 @@ export default function ServicePage({ service: s }: { service: Service }) {
         </section>
 
         {/* Reviews */}
+        {!s.hideReviews && (
         <section className="relative py-14 md:py-20 bg-brand-coal">
           <div className="absolute top-0 inset-x-0 gold-hairline" />
           <div className="max-w-5xl mx-auto px-4">
-            <SectionTitle kicker="ביקורות" title="מה זוגות כתבו לנו אחרי החתונה" />
+            <SectionTitle kicker="ביקורות" title={s.reviewsTitle} />
             <div className="grid gap-4 grid-cols-2 md:grid-cols-4">
               {REVIEW_IMAGES.map((src) => (
                 <img
                   key={src}
                   src={src}
-                  alt="ביקורת של זוג על PartyTalk אחרי החתונה"
+                  alt="ביקורת של לקוחות על PartyTalk"
                   loading="lazy"
                   className="w-full rounded-2xl border border-white/10"
                 />
@@ -227,12 +237,13 @@ export default function ServicePage({ service: s }: { service: Service }) {
             </p>
           </div>
         </section>
+        )}
 
         {/* Guides from the blog */}
         {related.length > 0 && (
           <section className="py-14 md:py-20">
             <div className="max-w-5xl mx-auto px-4">
-              <SectionTitle kicker="מהבלוג" title="מדריכים לזוגות" />
+              <SectionTitle kicker="מהבלוג" title={s.guidesTitle} />
               <div className="grid gap-5 md:grid-cols-3">
                 {related.map((p) => (
                   <a

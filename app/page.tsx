@@ -821,8 +821,8 @@ const EVENTS = [
       "רגעים מצחיקים ובלתי נשכחים",
     ],
     grad: "from-amber-500 to-orange-500",
-    href: undefined,
-    cta: "",
+    href: "/birthday/",
+    cta: "לפרטים על אטרקציה ליום הולדת",
   },
   {
     icon: <Building2 className="w-10 h-10" />,
@@ -834,8 +834,8 @@ const EVENTS = [
       "תיעוד מקצועי וחוויתי לחברה",
     ],
     grad: "from-blue-500 to-indigo-600",
-    href: undefined,
-    cta: "",
+    href: "/corporate/",
+    cta: "לפרטים על אטרקציה לאירוע חברה",
   },
 ];
 
@@ -1437,9 +1437,15 @@ function Footer() {
           <div>
             <h4 className="font-bold text-brand-gold mb-4">שירותים</h4>
             <ul className="space-y-2 text-sm mb-6">
-              <li>
-                <a href="/wedding/" className="text-gray-400 hover:text-white transition-colors">אטרקציה לחתונה</a>
-              </li>
+              {[
+                ["חתונות", "/wedding/"],
+                ["ימי הולדת", "/birthday/"],
+                ["אירוע חברה", "/corporate/"],
+              ].map(([label, href]) => (
+                <li key={href}>
+                  <a href={href} className="text-gray-400 hover:text-white transition-colors">{label}</a>
+                </li>
+              ))}
             </ul>
             <h4 className="font-bold text-brand-gold mb-4">מידע משפטי</h4>
             <ul className="space-y-2 text-sm">
